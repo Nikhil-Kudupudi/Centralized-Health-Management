@@ -57,7 +57,6 @@ All configuration is hardcoded in `HealthManagement/settings.py` (database engin
 ## Known limitations / next steps
 
 - **Do not expose this app.** `/api/run_query` is CSRF-exempt, unauthenticated, and executes arbitrary SQL; the Mongo endpoint is likewise unauthenticated. Treat it as a local learning project only.
-- Credentials and `SECRET_KEY` are hardcoded dev values; move them to environment variables and set `DEBUG`/`ALLOWED_HOSTS` properly before any deployment.
 - No automated tests (`tests.py` files are stubs), no dependency pinning, no Docker or CI.
 - The Mongo models and the Mongo view are not wired together (the view uses `pymongo` directly), and an empty collection raises an error.
 - The Mongo model set omits the `PatientDoctor` link table.
